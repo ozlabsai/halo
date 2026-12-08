@@ -1,0 +1,113 @@
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: eager
+reset_sinks: false
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+fp32_grad_reduce: true
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+lora_modules_to_save:
+- embed_tokens
+- lm_head
+merge_expert_lora_on_save: false
+environment_type: newton_discovery
+max_turns: 12
+rewards:
+- source: environment
+environment_kwargs:
+  mode: passive
+  budget: 4
+  fit_budget: 3
+  submit_budget: 1
+  objective: r2
+  use_discovery_progress: false
+  progress_lambda: 0.2
+  reasoning_effort: low
+  tool_success_reward: 0.0
+  tool_error_penalty: 0.05
+  seed: 42
+dataset:
+- newton_rl/datasets/train_halo.jsonl
+prompt_field: prompt
+answer_field: answer
+context_fields:
+- world_id
+- domain
+- family
+- difficulty
+max_prompt_length: null
+rollout_backend: vllm
+rollout_server_url: http://localhost:8000
+rollout_actor_budget: 32
+max_concurrent_rollouts: 32
+rollout_connection_timeout: 180.0
+request_timeout: 600.0
+max_retries: 1
+episode_timeout: 1800.0
+enable_prefetch: false
+rollout_stop_tokens:
+- <|call|>
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 2048
+rollout_max_episode_tokens: 8192
+rollout_reasoning_end_token: <|end|><|start|>assistant<|channel|>final<|message|>
+num_generations: 4
+num_generations_eval: 1
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+routing_replay: rollout
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 0.0001
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+remove_unused_columns: false
+moe_balancing: none
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 8
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 20
+dataloader_drop_last: false
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+max_steps: 128
+seed: 42
+data_seed: 42
+output_dir: /tmp/outputs/checkpoints/b1-passive-main
+save_strategy: steps
+save_steps: 16
+save_total_limit: 4
+eval_strategy: 'no'
+eval_steps: 8
+eval_on_start: false
+save_completions: true
+logging_steps: 1
+logging_first_step: true
+project_name: newton-rl
+report_to:
+- wandb
