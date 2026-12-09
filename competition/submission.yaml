@@ -22,7 +22,7 @@ description: >-
 base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
 run:
-  command: "bash scripts/newton_rl/eval_standalone.sh guychuk/newton-rl-e1-main-merged E1 /tmp/newton_rl_eval_e1"
+  command: "bash scripts/newton_rl/eval_standalone.sh OzLabs/newton-rl-e1-main-merged E1 /tmp/newton_rl_eval_e1"
   config: "configs/newton_rl/e1_active_main.yaml"
   gpus: 1
   hardware: "H200"
@@ -37,7 +37,7 @@ result:
   seed: 42
   conditions: >-
     1x NVIDIA H200 running Halo vllm-0.32.0-1.3.0 (unsloth/gpt-oss-20b-BF16 vs
-    guychuk/newton-rl-e1-main-merged), 40 unseen-structure worlds (test_structural_halo.jsonl) +
+    OzLabs/newton-rl-e1-main-merged), 40 unseen-structure worlds (test_structural_halo.jsonl) +
     20 in-distribution worlds (test_id_halo.jsonl), 3 eval seeds (101, 202, 303), temperature=0.7,
     reasoning_effort=low, max_tokens=2048, 4% relative Gaussian sensor noise, 64 hidden verification
     points (48 Sobol in-domain + 16 +/-20% extrapolation).
@@ -62,14 +62,14 @@ optimization:
   post: ""
 
 finetune:
-  checkpoint: "guychuk/newton-rl-e1-main-merged"
+  checkpoint: "OzLabs/newton-rl-e1-main-merged"
   recipe: "configs/newton_rl/e1_active_main.yaml"
   command: >-
     torchrun --nproc_per_node=1 scripts/newton_rl/train_newton_grpo.py
     configs/newton_rl/e1_active_main.yaml
     --rollout_server_url=http://vllm:8000
     --attn_implementation=eager --reset_sinks=false --report_to=none
-  dataset: "guychuk/newton-rl-bundle"
+  dataset: "OzLabs/newton-rl-bundle"
   dataset_code: "scripts/newton_rl/build_datasets.py"
   generated_with: []
   eval_command: "bash scripts/newton_rl/eval_standalone.sh $MODEL_ID E1 /tmp/newton_rl_eval"
@@ -87,17 +87,17 @@ builds_on:
   - "White Circle Halo 1.3.0 (https://github.com/whitecircle-ai/halo)"
   - "unsloth/gpt-oss-20b-BF16 (https://huggingface.co/unsloth/gpt-oss-20b-BF16)"
   - "NewtonBench equation templates (MIT License, arXiv:2510.07172)"
-writeup: "https://huggingface.co/spaces/guychuk/newton-rl"
+writeup: "https://huggingface.co/spaces/OzLabs/newton-rl"
 artifacts:
   - "docs/newton_rl/main_result.png"
 agents:
   - {name: "Antigravity", model: "Gemini 4 Neon / Claude Sonnet 5.5"}
 notes: >-
   Matched control checkpoints from the same 128-step study: B1 passive GRPO
-  (guychuk/newton-rl-b1-main-merged, 95.0% general capability, 0.3947 structural_holdout B=4
+  (OzLabs/newton-rl-b1-main-merged, 95.0% general capability, 0.3947 structural_holdout B=4
   random, 0.5496 structural_holdout B=8 self_selected, 0.6281 when paired with E1's experiments
   via Cross-Replay) and E2 active GRPO + discovery-progress shaping
-  (guychuk/newton-rl-e2-main-merged, 0.5623 structural_holdout B=8 self_selected, 90.0% general
+  (OzLabs/newton-rl-e2-main-merged, 0.5623 structural_holdout B=8 self_selected, 90.0% general
   capability, reported as an ablation due to -5.0% general-capability dip). All synthetic worlds
   are procedurally generated from deterministic mathematical templates with zero LLM-generated
   training data.
