@@ -47,7 +47,7 @@ from newton_rl.episode import DiscoveryEpisode, EpisodeMode, ObjectiveKind  # no
 from newton_rl.worlds.schema import PhysicalWorld  # noqa: E402
 from newton_rl.worlds.splits import format_world_prompt  # noqa: E402
 
-DEFAULT_BUNDLE_REPO = "guychuk/newton-rl-bundle"
+DEFAULT_BUNDLE_REPO = "OzLabs/newton-rl-bundle"
 DEFAULT_SPLITS = "data/splits/test_id.jsonl,data/splits/test_structural.jsonl"
 DEFAULT_BUDGETS = "2,4,8"
 DEFAULT_SEEDS = "101,202,303"
@@ -655,7 +655,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--upload-to-bundle",
         action="store_true",
-        help="Upload output files to `guychuk/newton-rl-bundle` under `results/g4/<arm>/`.",
+        help="Upload output files to `OzLabs/newton-rl-bundle` under `results/g4/<arm>/`.",
     )
     parser.add_argument("--bundle-repo", default=DEFAULT_BUNDLE_REPO)
     return parser

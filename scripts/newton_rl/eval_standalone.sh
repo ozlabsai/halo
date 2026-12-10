@@ -4,7 +4,7 @@
 #   bash scripts/newton_rl/eval_standalone.sh [MODEL_ID] [MODEL_ARM] [OUTPUT_DIR]
 set -euo pipefail
 
-MODEL_ID="${1:-guychuk/newton-rl-e1-main-merged}"
+MODEL_ID="${1:-OzLabs/newton-rl}"
 MODEL_ARM="${2:-E1}"
 OUT_DIR="${3:-/tmp/newton_rl_eval}"
 

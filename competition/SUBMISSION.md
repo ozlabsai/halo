@@ -7,10 +7,12 @@
 - Best-use tracks: none
 - Team lead: `@GuyNachshon`
 - Branch of the public fork that holds the final code: `newton-rl`
+- Writeup: https://huggingface.co/spaces/OzLabs/newton-rl
+- X post: https://x.com/guyTheWiser/status/2131071685478555954
 
 ## What changed and why
 
-We add `NewtonDiscoveryEnvironment` (`newton_rl/halo_env.py`), a multi-turn Halo `NativeToolUseEnvironment` for active scientific discovery across 110 anonymized noisy physical laws (14 domains; 99 MIT NewtonBench templates + 11 coupled fluid-drag/screened-force templates, with 4 domains held out for zero-shot structural generalization). An agent probes a hidden world with `experiment(inputs)` under a strict budget `B`, tests candidate formulas with `fit(expression)`, and submits a final law with `submit_model(expression)` graded by a deterministic zero-`eval` AST + multi-start `least_squares` verifier on 64 hidden verification points (48 Sobol in-domain + 16 ±20% extrapolation). Fine-tuning `unsloth/gpt-oss-20b-BF16` with Halo 1.3.0 environmental GRPO (`configs/newton_rl/e1_active_main.yaml`, LoRA `r=32`, KL-free DAPO + R3 routing replay, 128 steps = 512 unique worlds sampled from a 768-world pool in `guychuk/newton-rl-bundle`, `lr=1e-5`) roughly doubles discovery accuracy on unseen physical laws with zero general-capability regression.
+We add `NewtonDiscoveryEnvironment` (`newton_rl/halo_env.py`), a multi-turn Halo `NativeToolUseEnvironment` for active scientific discovery across 110 anonymized noisy physical laws (14 domains; 99 MIT NewtonBench templates + 11 coupled fluid-drag/screened-force templates, with 4 domains held out for zero-shot structural generalization). An agent probes a hidden world with `experiment(inputs)` under a strict budget `B`, tests candidate formulas with `fit(expression)`, and submits a final law with `submit_model(expression)` graded by a deterministic zero-`eval` AST + multi-start `least_squares` verifier on 64 hidden verification points (48 Sobol in-domain + 16 ±20% extrapolation). Fine-tuning `unsloth/gpt-oss-20b-BF16` with Halo 1.3.0 environmental GRPO (`configs/newton_rl/e1_active_main.yaml`, LoRA `r=32`, KL-free DAPO + R3 routing replay, 128 steps = 512 unique worlds sampled from a 768-world pool in `OzLabs/newton-rl-bundle`, `lr=1e-5`) roughly doubles discovery accuracy on unseen physical laws with zero general-capability regression.
 
 ## Result
 
@@ -33,7 +35,7 @@ Cross-Replay causal check (`8,640` episodes across `B0`, passive `B1`, active `E
 ## How to reproduce
 
 ```bash
-bash scripts/newton_rl/eval_standalone.sh guychuk/newton-rl-e1-main-merged E1 /tmp/newton_rl_eval_e1
+bash scripts/newton_rl/eval_standalone.sh OzLabs/newton-rl E1 /tmp/newton_rl_eval_e1
 ```
 
 Needs 1× NVIDIA H200 running Halo's `vllm-0.32.0-1.3.0` image; takes ~12 minutes (starts local vLLM on port 8000, evaluates all 1,080 discovery episodes + 60 general-capability items, and shuts down vLLM cleanly on exit). Training command: `torchrun --nproc_per_node=1 scripts/newton_rl/train_newton_grpo.py configs/newton_rl/e1_active_main.yaml --rollout_server_url=http://vllm:8000 --attn_implementation=eager --reset_sinks=false --report_to=none`.
