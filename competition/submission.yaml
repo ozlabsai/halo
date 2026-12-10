@@ -74,7 +74,7 @@ finetune:
   generated_with: []
   eval_command: "bash scripts/newton_rl/eval_standalone.sh $MODEL_ID E1 /tmp/newton_rl_eval"
   eval_data: "newton_rl/datasets/test_structural_halo.jsonl"
-  post: "https://x.com/guyTheWiser/status/2131071685478555954"
+  post: "https://x.com/guyTheWiser/status/2131111633812677016"
 
 partner:
   used: ""

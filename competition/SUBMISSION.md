@@ -8,7 +8,7 @@
 - Team lead: `@GuyNachshon`
 - Branch of the public fork that holds the final code: `newton-rl`
 - Writeup: https://huggingface.co/spaces/OzLabs/newton-rl
-- X post: https://x.com/guyTheWiser/status/2131071685478555954
+- X post: https://x.com/guyTheWiser/status/2131111633812677016
 
 ## What changed and why
 
